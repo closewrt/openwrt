@@ -1,0 +1,5 @@
+# ZNXT ZN504XG-D (Airoha AN7581, SPI NAND, EN7572 xPON frontend)
+CONFIG_TARGET_airoha=y
+CONFIG_TARGET_airoha_an7581=y
+CONFIG_TARGET_airoha_an7581_DEVICE_znxt_zn504xg-d=y
+CONFIG_PACKAGE_luci-app-pon=y

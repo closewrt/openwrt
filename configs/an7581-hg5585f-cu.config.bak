@@ -1,0 +1,5 @@
+# FiberHome HG5585F-CU (Airoha AN7581, parallel NAND, paged BOSA, MT7916)
+CONFIG_TARGET_airoha=y
+CONFIG_TARGET_airoha_an7581=y
+CONFIG_TARGET_airoha_an7581_DEVICE_fiberhome_hg5585f-cu=y
+CONFIG_PACKAGE_luci-app-pon=y
