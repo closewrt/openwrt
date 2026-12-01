@@ -18,3 +18,5 @@ src-git pon_userspace https://github.com/pbs05/openwrt-pon-userspace.git^a903fcc
 src-git store https://github.com/linkease/istore.git;main
 src-git linkease_nas https://github.com/linkease/nas-packages.git;master
 src-git linkease_nas_luci https://github.com/linkease/nas-packages-luci.git;main
+# argon theme and other extras
+src-git third https://github.com/jjm2473/openwrt-third.git;main
