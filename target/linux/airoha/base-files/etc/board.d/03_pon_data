@@ -62,6 +62,21 @@ esac
 json_close_object
 
 case "$board" in
+fiberhome,hg5382a|fiberhome,hg5585f-ct|fiberhome,hg5585f-cu)
+	identity_available=1
+	json_add_object identity
+	json_add_object targets
+	json_add_object factory
+	json_add_object fields
+	# Base MAC at 0x2000 and the PON serial at 0x2010 (4-byte vendor id
+	# followed by 4 binary serial bytes).  Verified on HG5585F-CU.
+	identity_field pon_sn pon-sn 8208 8 pon-binary8
+	identity_field board_mac mac 8192 6 mac-binary6
+	json_close_object
+	json_close_object
+	json_close_object
+	json_close_object
+	;;
 gemtek,xg2010g)
 	identity_available=1
 	json_add_object identity
