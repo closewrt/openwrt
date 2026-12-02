@@ -1,0 +1,31 @@
+#!/bin/sh
+# Set the PON line mode on boards known to use 10G-EPON.
+#
+# "ponctl mode set" only changes the running state of the PON driver; it does
+# not write anything to /etc/config/pon.  airoha-pond's init script reads the
+# mode from uci to decide which control netdev to bring up:
+#
+#   epon-*  -> oam0   (802.3ah / CTC OAM)
+#   else    -> omci0  (G.988 OMCI)
+#
+# With an empty mode it falls back to omci0, which leaves oam0 down and makes
+# an EPON line unmanageable.  Persist the mode here so the right control
+# device is selected on every boot.
+#
+# Only act when the mode is still unset, so a user who switched the line mode
+# (for example to a GPON profile) does not get it overwritten on the next
+# sysupgrade -n.
+
+[ -f /etc/config/pon ] || exit 0
+
+board=$(jsonfilter -i /etc/board.json -e '@.model.id' 2>/dev/null)
+
+case "$board" in
+fiberhome,hg5585f-cu)
+	[ -n "$(uci -q get pon.line0.mode)" ] && exit 0
+	uci -q set pon.line0.mode='epon-10g-1g'
+	uci -q commit pon
+	;;
+esac
+
+exit 0
